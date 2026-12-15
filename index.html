@@ -75,7 +75,7 @@ h1{font-size:24px!important}
 <div class="sys"><span class="label">System</span><span id="sysRun"></span><span id="sysWait"></span><button class="reset" data-act="reset">Reset sample data</button></div>
 </nav>
 <main>
-<div id="install" hidden style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px;border:1px solid #4FE37A;border-radius:2px;background:#1F221F"><span style="flex:1 1 200px">Install Agentic OS on this device for full-screen, offline use.</span><button class="primary" id="installBtn" type="button">Install app</button></div>
+<div id="install" style="display:none;flex-wrap:wrap;align-items:center;gap:12px;padding:12px;border:1px solid #4FE37A;border-radius:2px;background:#1F221F"><span style="flex:1 1 200px">Install Agentic OS on this device for full-screen, offline use.</span><button class="primary" id="installBtn" type="button">Install app</button></div>
 <form class="cmd" id="cmd"><label for="draft" class="sr">Delegate a task</label>
 <input id="draft" autocomplete="off" placeholder="> Ask or delegate anything">
 <button class="primary" type="submit">Delegate</button></form>
@@ -135,10 +135,9 @@ setTimeout(()=>{const t=S.tasks.find(x=>x.id===id);t.agent='Ops';t.col='running'
 S.tasks.filter(t=>t.agent==='Routing…').forEach(t=>{t.agent='Ops';t.col='running'});
 render();
 let deferred;const ib=document.getElementById('install');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.hidden=false;ib.style.display='flex'});
-window.addEventListener('appinstalled',()=>{ib.hidden=true;ib.style.display='none'});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display="flex"});
+window.addEventListener('appinstalled',()=>{ib.style.display="none"});
 document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;ib.style.display='none'});
-if(!ib.hidden)ib.style.display='none';
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
 </script>
 </body>
