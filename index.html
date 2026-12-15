@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161816">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Agentic OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Agentic OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161816;--side:#1B1E1B;--card:#1F221F;--inner:#262A26;--line:#344234;--line2:#3F5A44;--text:#C8F5D0;--soft:#A9E0B4;--mute:#7FAE88;--green:#4FE37A;--glow:#6CF08F;--amber:#E8C65A;--done:#47A463}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 'Share Tech Mono',ui-monospace,Consolas,monospace}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);z-index:9}
+h1,h2,h3{margin:0;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:var(--glow);text-shadow:0 0 8px rgba(79,227,122,.45)}
+h1{font-size:32px}h2{font-size:16px}h3{font-size:14px;margin-bottom:10px}
+button{font:inherit;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;color:var(--text)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+input::placeholder{color:#6F9A77}
+.app{min-height:100vh;display:flex;flex-wrap:wrap}
+nav{flex:1 1 220px;padding:20px 14px;border-right:1px solid #2F3A2F;background:var(--side);display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 20px;font-size:18px;letter-spacing:.12em;color:var(--glow);text-shadow:0 0 8px rgba(79,227,122,.45)}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:2px;background:transparent;color:#8FC79A;text-align:left}
+.nav.on{background:#233A28;color:#E4FFE9}
+.badge{min-width:22px;padding:1px 7px;border-radius:99px;background:var(--amber);color:#1A1408;font-size:12px;text-align:center}
+.sys{margin-top:auto;padding:16px 12px 4px;border-top:1px solid #2F3A2F;display:flex;flex-direction:column;gap:6px;color:var(--soft)}
+.label{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+main{flex:999 1 560px;min-width:0;padding:28px clamp(16px,3vw,40px) 48px;display:flex;flex-direction:column;gap:24px}
+.cmd{display:flex;flex-wrap:wrap;gap:10px;padding:10px;border:1px solid #3A4A3A;border-radius:2px;background:var(--card)}
+.cmd input{flex:1 1 320px;min-width:0;min-height:44px;padding:0 14px;border:0;border-radius:2px;background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+.primary{min-height:44px;padding:0 20px;border:0;border-radius:2px;background:var(--green);color:#0C1A10}
+.ghost{min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:2px;background:none}
+.warn{min-height:44px;padding:0 14px;border:0;border-radius:2px;background:var(--amber);color:#1A1408}
+.muted{color:var(--mute)}.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:start}
+.card{padding:18px;border:1px solid var(--line);border-radius:2px;background:var(--card)}
+.agent{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.bar{height:4px;background:var(--line);width:100%}.bar span{display:block;height:4px}
+.panels{display:flex;flex-wrap:wrap;gap:20px}.panels>*{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.item{padding:12px;border-radius:2px;background:var(--inner)}
+.link{border:0;background:none;color:#7BF29A;min-height:44px}
+.list-btn{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:2px;background:var(--card);text-align:left;width:100%}
+.list-btn.on{border-color:var(--green)}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:10px}.steps i{flex:0 0 18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid}
+.pill{padding:5px 10px;border-radius:2px;background:#2A3A2D;color:var(--soft);font-size:13px}
+.col{padding:12px;border-radius:2px;background:var(--side);border:1px solid #2F3A2F;display:flex;flex-direction:column;gap:10px}
+.task{padding:12px;background:var(--inner);border-top:3px solid;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+@media (max-width:700px){
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid #2F3A2F}
+nav .brand,nav .sys{display:none}
+#nav{flex-direction:row!important;width:100%}
+.nav{flex:1;justify-content:center;gap:6px;padding:0 4px;font-size:12px}
+main{padding:calc(16px + env(safe-area-inset-top)) 14px 96px}
+h1{font-size:24px!important}
+}
+.reset{margin-top:6px;min-height:36px;font-size:12px;border:1px solid var(--line2);border-radius:2px;background:none;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Main">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="2" fill="none" stroke="#4FE37A" stroke-width="2"/><circle cx="13" cy="13" r="4" fill="#4FE37A"/></svg>AGENTIC OS</div>
+<div id="nav" style="display:flex;flex-direction:column;gap:4px"></div>
+<div class="sys"><span class="label">System</span><span id="sysRun"></span><span id="sysWait"></span><button class="reset" data-act="reset">Reset sample data</button></div>
+</nav>
+<main>
+<form class="cmd" id="cmd"><label for="draft" class="sr">Delegate a task</label>
+<input id="draft" autocomplete="off" placeholder="> Ask or delegate anything">
+<button class="primary" type="submit">Delegate</button></form>
+<div id="view"></div>
+</main>
+</div>
+<script>
+const C={running:'#4FE37A',waiting:'#E8C65A',idle:'#7FAE88',paused:'#7FAE88'};
+const LABEL={running:'Working',waiting:'Needs you',idle:'Idle',paused:'Paused'};
+const COLS=[{id:'queued',label:'Queued',color:'#7FAE88',next:'Start'},{id:'running',label:'Running',color:'#4FE37A',next:'Send for review'},{id:'review',label:'Needs review',color:'#E8C65A',next:'Mark done'},{id:'done',label:'Done',color:'#47A463',next:''}];
+const SAMPLE={screen:'home',selId:'research',paused:{},n:10,
+agents:[
+{id:'research',name:'Research',role:'Web research and briefs',status:'running',pct:62,task:'Compare five agent workspace products',tools:['Web search','Google Docs','Notes'],steps:[['Collect product list',2],['Read docs and pricing pages',2],['Build comparison table',1],['Write summary brief',0]]},
+{id:'inbox',name:'Inbox',role:'Email and calendar triage',status:'waiting',pct:80,task:'Draft replies to this morning’s threads',tools:['Gmail','Calendar','Contacts'],steps:[['Sort new mail by priority',2],['Draft three replies',2],['Wait for your approval to send',1]]},
+{id:'builder',name:'Builder',role:'Code changes and pull requests',status:'running',pct:35,task:'Fix the export button on Safari',tools:['GitHub','Terminal','Browser'],steps:[['Reproduce the bug',2],['Find the cause',1],['Write fix and test',0],['Open pull request',0]]},
+{id:'ops',name:'Ops',role:'Files, billing and admin',status:'idle',pct:0,task:'No task assigned',tools:['Drive','Sheets'],steps:[]}],
+tasks:[{id:1,title:'Tidy shared Drive folders',agent:'Ops',col:'queued'},{id:2,title:'Compare five agent workspace products',agent:'Research',col:'running'},{id:3,title:'Fix the export button on Safari',agent:'Builder',col:'running'},{id:4,title:'Draft replies to this morning’s threads',agent:'Inbox',col:'review'},{id:5,title:'Book team offsite venue shortlist',agent:'Research',col:'done'}],
+approvals:[{id:'a1',agent:'Inbox',action:'Send 3 email replies',detail:'To external contacts',state:'pending'},{id:'a2',agent:'Builder',action:'Push branch and open a pull request',detail:'Repository: web-app',state:'pending'},{id:'a3',agent:'Ops',action:'Delete 40 duplicate files',detail:'Shared Drive › Archive',state:'pending'}],
+activity:[{t:'20:31',text:'Builder reproduced the Safari export bug'},{t:'20:24',text:'Inbox drafted 3 replies and is waiting for approval'},{t:'20:12',text:'Research finished reading pricing pages'},{t:'19:58',text:'Ops finished the weekly backup check'}]};
+const KEY='agentic-os-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.agents)S=JSON.parse(JSON.stringify(SAMPLE));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const log=t=>{S.activity=[{t:now(),text:t},...S.activity].slice(0,7)};
+const st=a=>S.paused[a.id]?'paused':a.status;
+const pending=()=>S.approvals.filter(p=>p.state==='pending');
+const approvalRow=(p,big)=>`<div class="${big?'card':'item'} row"><div style="flex:1 1 220px;min-width:0"><div>${esc(p.action)}</div><div class="muted small">${esc(p.agent)} · ${esc(p.detail)}</div></div>${p.state==='pending'?`<button class="ghost" data-act="deny" data-id="${p.id}">Deny</button><button class="warn" data-act="approve" data-id="${p.id}">Approve</button>`:`<span style="color:${p.state==='approved'?'#47A463':'#7FAE88'}">${p.state==='approved'?'Approved':'Denied'}</span>`}</div>`;
+function home(){const P=pending();return `<div style="display:flex;flex-direction:column;gap:24px"><header><h1>Welcome back</h1><p class="muted" style="margin:6px 0 0">Your agents are working on ${S.agents.filter(a=>st(a)==='running').length} tasks. ${P.length} need a decision from you.</p></header>
+<div class="grid">${S.agents.map(a=>{const c=C[st(a)];return `<button class="card agent" data-act="open" data-id="${a.id}"><span class="between"><span style="font-size:16px">${esc(a.name.toUpperCase())}</span><span class="small" style="color:${c}"><span class="dot" style="background:${c}"></span>${LABEL[st(a)]}</span></span><span style="color:var(--soft)">${esc(a.task)}</span><span class="bar"><span style="width:${a.pct}%;background:${c}"></span></span><span class="small muted">${esc(a.role)}</span></button>`}).join('')}</div>
+<div class="panels"><section class="card"><div class="between"><h2>Waiting on you</h2><button class="link" data-act="go" data-id="approvals">See all</button></div>${P.slice(0,2).map(p=>approvalRow(p)).join('')||'<p class="muted" style="margin:0">Nothing needs you right now.</p>'}</section>
+<section class="card"><h2>Activity</h2>${S.activity.map(e=>`<div style="display:flex;gap:10px"><span class="small muted" style="flex:0 0 52px">${e.t}</span><span style="color:var(--soft)">${esc(e.text)}</span></div>`).join('')}</section></div></div>`}
+function agents(){const a=S.agents.find(x=>x.id===S.selId),c=C[st(a)];return `<div class="row" style="align-items:flex-start;gap:20px"><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:8px"><h1 style="font-size:28px;margin-bottom:8px">Agents</h1>${S.agents.map(x=>`<button class="list-btn ${x.id===S.selId?'on':''}" data-act="open" data-id="${x.id}"><span class="dot" style="background:${C[st(x)]}"></span><span style="flex:1">${esc(x.name)}</span><span class="small muted">${LABEL[st(x)]}</span></button>`).join('')}</div>
+<article class="card" style="flex:999 1 420px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px"><div class="between" style="flex-wrap:wrap;align-items:flex-start"><div><h2 style="font-size:24px">${esc(a.name)}</h2><p class="muted" style="margin:4px 0 0">${esc(a.role)}</p></div><div class="row" style="gap:8px"><button class="ghost" data-act="pause">${S.paused[a.id]?'Resume':'Pause'}</button><button class="ghost" data-act="go" data-id="tasks">Open in Tasks</button></div></div>
+<div class="item"><div class="label">Current task</div><div style="margin-top:4px;font-size:16px">${esc(a.task)}</div><div style="margin-top:4px;font-size:13px;color:${c}">${LABEL[st(a)]}</div></div>
+<div><h3>Plan and progress</h3>${a.steps.length?`<ol class="steps">${a.steps.map(([l,d])=>`<li><i style="border-color:${d===2?'#47A463':d===1?'#4FE37A':'#4A5A4C'};background:${d===2?'#47A463':'transparent'}"></i><span style="color:${d?'var(--text)':'var(--mute)'}">${esc(l)}</span></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Idle. Delegate a task from the command bar to start this agent.</p>'}</div>
+<div><h3>Tools it can use</h3><div class="row" style="gap:8px">${a.tools.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div></article></div>`}
+function tasks(){return `<div style="display:flex;flex-direction:column;gap:16px"><h1 style="font-size:28px">Tasks</h1><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${COLS.map((c,i)=>{const it=S.tasks.filter(t=>t.col===c.id);return `<section class="col"><h2 style="font-size:13px;color:var(--soft);text-shadow:none;padding:4px 4px 0">${c.label} · ${it.length}</h2>${it.map(t=>`<div class="task" style="border-top-color:${c.color}"><span>${esc(t.title)}</span><span class="small muted">${esc(t.agent)}</span>${i<3?`<button class="ghost" style="min-height:36px;font-size:13px" data-act="advance" data-id="${t.id}">${c.next}</button>`:''}</div>`).join('')}</section>`}).join('')}</div></div>`}
+function approvals(){return `<div style="display:flex;flex-direction:column;gap:14px;max-width:820px"><h1 style="font-size:28px">Approvals</h1><p class="muted" style="margin:0">Agents pause here before anything that leaves your workspace or can’t be undone.</p>${S.approvals.map(p=>approvalRow(p,true)).join('')}</div>`}
+function render(){save();const P=pending().length;
+document.getElementById('nav').innerHTML=[['home','Home'],['agents','Agents'],['tasks','Tasks'],['approvals','Approvals']].map(([id,l])=>`<button class="nav ${S.screen===id?'on':''}" data-act="go" data-id="${id}"><span>${l}</span>${id==='approvals'&&P?`<span class="badge">${P}</span>`:''}</button>`).join('');
+document.getElementById('sysRun').textContent=S.agents.filter(a=>st(a)==='running').length+' agents working';
+document.getElementById('sysWait').textContent=P+' waiting on you';
+document.getElementById('view').innerHTML={home,agents,tasks,approvals}[S.screen]();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const {act,id}=b.dataset;
+if(act==='go')S.screen=id;
+if(act==='reset'){S=JSON.parse(JSON.stringify(SAMPLE))}
+if(act==='open'){S.screen='agents';S.selId=id}
+if(act==='approve'||act==='deny'){const p=S.approvals.find(x=>x.id===id);p.state=act==='approve'?'approved':'denied';log((act==='approve'?'You approved: ':'You denied: ')+p.action)}
+if(act==='pause'){const a=S.agents.find(x=>x.id===S.selId),was=!!S.paused[a.id];S.paused[a.id]=!was;log((was?'Resumed ':'Paused ')+a.name)}
+if(act==='advance'){const t=S.tasks.find(x=>x.id==id),i=COLS.findIndex(c=>c.id===t.col);t.col=COLS[i+1].id}
+render()});
+document.getElementById('cmd').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('draft'),title=inp.value.trim();if(!title)return;inp.value='';const id=++S.n;
+S.tasks.unshift({id,title,agent:'Routing…',col:'queued'});log('New task: '+title);render();
+setTimeout(()=>{const t=S.tasks.find(x=>x.id===id);t.agent='Ops';t.col='running';Object.assign(S.agents.find(a=>a.id==='ops'),{status:'running',pct:10,task:title,steps:[['Plan the task',1],['Do the work',0],['Report back',0]]});log('Ops picked up: '+title);render()},1400)});
+S.tasks.filter(t=>t.agent==='Routing…').forEach(t=>{t.agent='Ops';t.col='running'});
+render();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
