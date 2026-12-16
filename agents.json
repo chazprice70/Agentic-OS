@@ -1,22 +1,267 @@
 {
  "updated": "2026-12-16",
  "agents": [
-  {"id":"scout","name":"Story Scout","role":"Finds ARK player stories and writes Short scripts","status":"waiting","pct":80,"task":"Wyvern and Rex egg scripts: need the Reddit usernames to credit","tools":["Web search","Claude Docs","Story files"],"keywords":["story","stories","script","reddit","idea"],"steps":[["Draft scripts",2],["Independent review",2],["Get poster usernames for credit",1]]},
-  {"id":"narrator","name":"Narrator","role":"Records voiceovers with the saved narrator voice","status":"idle","pct":0,"task":"Next: voice the Wyvern and Rex egg scripts","tools":["ElevenLabs","Built-in browser"],"keywords":["voice","narrat","audio","record","elevenlabs"],"steps":[]},
-  {"id":"editor","name":"Clip Editor","role":"Turns your gameplay clips into 9:16 Shorts","status":"waiting","pct":40,"task":"Build the Dodo and Empty base Shorts","tools":["Remotion","ffmpeg","Obsidian vault"],"keywords":["clip","edit","render","short","video","footage"],"steps":[["Template and captions ready",2],["Voiceovers in",2],["Your gameplay clips",1],["Render previews for your OK",0]]},
-  {"id":"uploader","name":"Uploader","role":"Uploads approved Shorts to YouTube as private","status":"idle","pct":0,"task":"Next: upload both test Shorts once you OK them","tools":["Yutu","YouTube"],"keywords":["upload","youtube","publish","post"],"steps":[]},
-  {"id":"racing","name":"Racing Builder","role":"Builds the Racing Tracker app","status":"waiting","pct":10,"task":"Build step 1 once the app name is settled","tools":["GitHub","Terminal","Browser"],"keywords":["racing","race","horse","tracker","cheltenham"],"steps":[["Build spec",2],["Step 1 plan reviewed",2],["App name and web address",1],["Build step 1: sign-in and install",0]]},
-  {"id":"os","name":"OS Builder","role":"Keeps this Agentic OS app up to date","status":"running","pct":70,"task":"Set up a separate agent for each task","tools":["GitHub","Obsidian vault","Browser"],"keywords":["app","agentic","screen","os","prototype","design"],"steps":[["Define each agent's job",2],["Show real agents in the app",2],["Route new tasks to the right agent",2],["Publish and sync the vault copy",1]]}
+  {
+   "id": "scout",
+   "name": "Story Scout",
+   "role": "Finds ARK player stories and writes Short scripts",
+   "status": "waiting",
+   "pct": 85,
+   "task": "Fold Codex review into the Rex egg script",
+   "tools": [
+    "Web search",
+    "Claude Docs",
+    "Story files"
+   ],
+   "keywords": [
+    "story",
+    "stories",
+    "script",
+    "reddit",
+    "idea"
+   ],
+   "steps": [
+    [
+     "Rewrite Dodo and Rex egg with hook openings",
+     2
+    ],
+    [
+     "Codex review of Rex egg",
+     2
+    ],
+    [
+     "Credit u/Hefty-rip-5397",
+     2
+    ],
+    [
+     "Apply review fixes",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "narrator",
+   "name": "Narrator",
+   "role": "Records voiceovers with the saved narrator voice",
+   "status": "waiting",
+   "pct": 60,
+   "task": "Pick a Welsh accent sample, then re-record both",
+   "tools": [
+    "ElevenLabs",
+    "Built-in browser"
+   ],
+   "keywords": [
+    "voice",
+    "narrat",
+    "audio",
+    "record",
+    "elevenlabs"
+   ],
+   "steps": [
+    [
+     "Record Dodo and Rex egg in Welsh Storyteller",
+     2
+    ],
+    [
+     "Three accent test samples",
+     2
+    ],
+    [
+     "You pick a sample",
+     1
+    ],
+    [
+     "Final recordings",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "editor",
+   "name": "Clip Editor",
+   "role": "Turns your gameplay clips into 9:16 Shorts",
+   "status": "running",
+   "pct": 55,
+   "task": "Rex egg Short: recut around one baby rex and the deaths",
+   "tools": [
+    "Remotion",
+    "ffmpeg",
+    "Obsidian vault"
+   ],
+   "keywords": [
+    "clip",
+    "edit",
+    "render",
+    "short",
+    "video",
+    "footage"
+   ],
+   "steps": [
+    [
+     "Screenshot and video mix in the template",
+     2
+    ],
+    [
+     "Rex egg v2 built from your footage",
+     2
+    ],
+    [
+     "Recut with new clips",
+     1
+    ],
+    [
+     "Dodo Short",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "uploader",
+   "name": "Uploader",
+   "role": "Uploads approved Shorts to YouTube as private",
+   "status": "idle",
+   "pct": 0,
+   "task": "Next: upload both test Shorts once you OK them",
+   "tools": [
+    "Yutu",
+    "YouTube"
+   ],
+   "keywords": [
+    "upload",
+    "youtube",
+    "publish",
+    "post"
+   ],
+   "steps": []
+  },
+  {
+   "id": "racing",
+   "name": "Racing Builder",
+   "role": "Builds the Racing Tracker app",
+   "status": "waiting",
+   "pct": 10,
+   "task": "Build step 1 once the app name is settled",
+   "tools": [
+    "GitHub",
+    "Terminal",
+    "Browser"
+   ],
+   "keywords": [
+    "racing",
+    "race",
+    "horse",
+    "tracker",
+    "cheltenham"
+   ],
+   "steps": [
+    [
+     "Build spec",
+     2
+    ],
+    [
+     "Step 1 plan reviewed",
+     2
+    ],
+    [
+     "App name and web address",
+     1
+    ],
+    [
+     "Build step 1: sign-in and install",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "os",
+   "name": "OS Builder",
+   "role": "Keeps this Agentic OS app up to date",
+   "status": "running",
+   "pct": 80,
+   "task": "Give every agent a pixel avatar",
+   "tools": [
+    "GitHub",
+    "Obsidian vault",
+    "Browser"
+   ],
+   "keywords": [
+    "app",
+    "agentic",
+    "screen",
+    "os",
+    "prototype",
+    "design"
+   ],
+   "steps": [
+    [
+     "Agent roster in the app",
+     2
+    ],
+    [
+     "Pixel avatars",
+     2
+    ],
+    [
+     "Work floor on Home",
+     2
+    ],
+    [
+     "Publish and sync the vault copy",
+     1
+    ]
+   ]
+  }
  ],
  "tasks": [
-  {"title":"Record gameplay clips for Dodo and Empty base","agent":"You","col":"queued"},
-  {"title":"Get Reddit usernames for Wyvern and Rex egg","agent":"Story Scout","col":"review"},
-  {"title":"Build Dodo and Empty base Shorts","agent":"Clip Editor","col":"queued"},
-  {"title":"Upload both test Shorts as private","agent":"Uploader","col":"queued"},
-  {"title":"Voice the Wyvern and Rex egg scripts","agent":"Narrator","col":"queued"},
-  {"title":"Settle Racing Tracker name and web address","agent":"You","col":"review"},
-  {"title":"Set up a separate agent for each task","agent":"OS Builder","col":"running"},
-  {"title":"Record Dodo and Empty base voiceovers","agent":"Narrator","col":"done"},
-  {"title":"Write Dodo and Empty base scripts","agent":"Story Scout","col":"done"}
+  {
+   "title": "Record: raptors, egg hand-over, baby rex, rex ride and death screen",
+   "agent": "You",
+   "col": "queued"
+  },
+  {
+   "title": "Pick a Welsh accent sample",
+   "agent": "You",
+   "col": "review"
+  },
+  {
+   "title": "Recut Rex egg Short",
+   "agent": "Clip Editor",
+   "col": "running"
+  },
+  {
+   "title": "Build Dodo Short",
+   "agent": "Clip Editor",
+   "col": "queued"
+  },
+  {
+   "title": "Apply Codex fixes to Rex egg script",
+   "agent": "Story Scout",
+   "col": "running"
+  },
+  {
+   "title": "Upload both Shorts as private",
+   "agent": "Uploader",
+   "col": "queued"
+  },
+  {
+   "title": "Settle Racing Tracker name and web address",
+   "agent": "You",
+   "col": "review"
+  },
+  {
+   "title": "Pixel avatars for every agent",
+   "agent": "OS Builder",
+   "col": "running"
+  },
+  {
+   "title": "Record Dodo and Rex egg in Welsh Storyteller",
+   "agent": "Narrator",
+   "col": "done"
+  },
+  {
+   "title": "Separate agent for each task",
+   "agent": "OS Builder",
+   "col": "done"
+  }
  ]
 }
