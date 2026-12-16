@@ -32,6 +32,46 @@
     }
    ],
    "rules": "Own footage only. Private uploads first. Reddit stories credited by username."
+  },
+  {
+   "name": "Racing Tracker",
+   "status": "Spec done, ready to build step 1",
+   "updated": "2026-12-16",
+   "goal": "Phone web app for horse racing fans that alerts you when a horse you follow is entered in a race, before it is declared. Launch target: Cheltenham Festival, March 2027.",
+   "done": [
+    "Idea written up on one page: early entry alerts, horse pages, pedigree comparison, world stage, trainer feed.",
+    "Full build spec written (10 building steps).",
+    "Detailed plan for step 1 passed an independent review.",
+    "GitHub account set up."
+   ],
+   "next": [
+    {
+     "text": "Settle the real app name and web address.",
+     "owner": "You",
+     "done": false
+    },
+    {
+     "text": "Get written answers from The Racing API on licensing and how early entries appear.",
+     "owner": "You",
+     "done": false
+    },
+    {
+     "text": "Build step 1 (sign-in with emailed code, installable to home screen).",
+     "owner": "Claude",
+     "done": false
+    },
+    {
+     "text": "Steps 2 to 5 in January (race data, horse pages, follows and alerts, notifications).",
+     "owner": "Claude",
+     "done": false
+    },
+    {
+     "text": "Free beta with 20 to 50 fans in February.",
+     "owner": "",
+     "done": false
+    }
+   ],
+   "rules": "Information and alerts only: no betting tips, odds advice or bookmaker links."
   }
  ]
 }
