@@ -86,16 +86,12 @@ h1{font-size:24px!important}
 const C={running:'#4FE37A',waiting:'#E8C65A',idle:'#7FAE88',paused:'#7FAE88'};
 const LABEL={running:'Working',waiting:'Needs you',idle:'Idle',paused:'Paused'};
 const COLS=[{id:'queued',label:'Queued',color:'#7FAE88',next:'Start'},{id:'running',label:'Running',color:'#4FE37A',next:'Send for review'},{id:'review',label:'Needs review',color:'#E8C65A',next:'Mark done'},{id:'done',label:'Done',color:'#47A463',next:''}];
-const SAMPLE={screen:'home',selId:'research',paused:{},n:10,
-agents:[
-{id:'research',name:'Research',role:'Web research and briefs',status:'running',pct:62,task:'Compare five agent workspace products',tools:['Web search','Google Docs','Notes'],steps:[['Collect product list',2],['Read docs and pricing pages',2],['Build comparison table',1],['Write summary brief',0]]},
-{id:'inbox',name:'Inbox',role:'Email and calendar triage',status:'waiting',pct:80,task:'Draft replies to this morning’s threads',tools:['Gmail','Calendar','Contacts'],steps:[['Sort new mail by priority',2],['Draft three replies',2],['Wait for your approval to send',1]]},
-{id:'builder',name:'Builder',role:'Code changes and pull requests',status:'running',pct:35,task:'Fix the export button on Safari',tools:['GitHub','Terminal','Browser'],steps:[['Reproduce the bug',2],['Find the cause',1],['Write fix and test',0],['Open pull request',0]]},
-{id:'ops',name:'Ops',role:'Files, billing and admin',status:'idle',pct:0,task:'No task assigned',tools:['Drive','Sheets'],steps:[]}],
-tasks:[{id:1,title:'Tidy shared Drive folders',agent:'Ops',col:'queued'},{id:2,title:'Compare five agent workspace products',agent:'Research',col:'running'},{id:3,title:'Fix the export button on Safari',agent:'Builder',col:'running'},{id:4,title:'Draft replies to this morning’s threads',agent:'Inbox',col:'review'},{id:5,title:'Book team offsite venue shortlist',agent:'Research',col:'done'}],
-approvals:[{id:'a1',agent:'Inbox',action:'Send 3 email replies',detail:'To external contacts',state:'pending'},{id:'a2',agent:'Builder',action:'Push branch and open a pull request',detail:'Repository: web-app',state:'pending'},{id:'a3',agent:'Ops',action:'Delete 40 duplicate files',detail:'Shared Drive › Archive',state:'pending'}],
-activity:[{t:'20:31',text:'Builder reproduced the Safari export bug'},{t:'20:24',text:'Inbox drafted 3 replies and is waiting for approval'},{t:'20:12',text:'Research finished reading pricing pages'},{t:'19:58',text:'Ops finished the weekly backup check'}]};
-const KEY='agentic-os-v1';
+const SAMPLE={screen:'home',selId:'os',paused:{},n:10,
+agents:[{id:'os',name:'OS Builder',role:'Keeps this Agentic OS app up to date',status:'idle',pct:0,task:'Loading agents…',tools:[],steps:[]}],
+tasks:[],
+approvals:[],
+activity:[]};
+const KEY='agentic-os-v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.agents)S=JSON.parse(JSON.stringify(SAMPLE));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -105,7 +101,7 @@ const log=t=>{S.activity=[{t:now(),text:t},...S.activity].slice(0,7)};
 const st=a=>S.paused[a.id]?'paused':a.status;
 const pending=()=>S.approvals.filter(p=>p.state==='pending');
 const approvalRow=(p,big)=>`<div class="${big?'card':'item'} row"><div style="flex:1 1 220px;min-width:0"><div>${esc(p.action)}</div><div class="muted small">${esc(p.agent)} · ${esc(p.detail)}</div></div>${p.state==='pending'?`<button class="ghost" data-act="deny" data-id="${p.id}">Deny</button><button class="warn" data-act="approve" data-id="${p.id}">Approve</button>`:`<span style="color:${p.state==='approved'?'#47A463':'#7FAE88'}">${p.state==='approved'?'Approved':'Denied'}</span>`}</div>`;
-function home(){const P=pending();return `<div style="display:flex;flex-direction:column;gap:24px"><header><h1>Welcome back</h1><p class="muted" style="margin:6px 0 0">Your agents are working on ${S.agents.filter(a=>st(a)==='running').length} tasks. ${P.length} need a decision from you.</p></header>
+function home(){const P=pending();return `<div style="display:flex;flex-direction:column;gap:24px"><header><h1>Welcome back</h1><p class="muted" style="margin:6px 0 0">${(n=>`Your agents are working on ${n} task${n===1?"":"s"}.`)(S.agents.filter(a=>st(a)==="running").length)} ${P.length} need a decision from you.</p></header>
 ${PROJ&&PROJ.length?`<section class="card" style="display:flex;flex-direction:column;gap:10px"><div class="between"><h2>Projects</h2><button class="link" data-act="go" data-id="projects">Open</button></div>${PROJ.map(p=>{const n=projNext(p);return `<button class="item" data-act="go" data-id="projects" style="border:0;text-align:left;display:flex;flex-direction:column;gap:4px;width:100%;text-transform:none;letter-spacing:0"><span class="between"><span style="color:var(--glow)">${esc(p.name)}</span><span class="small" style="color:#E8C65A">${esc(p.status)}</span></span>${n?`<span class="small muted">Next: ${esc(n.owner?n.owner+" · ":"")}${esc(n.text)}</span>`:""}</button>`}).join("")}</section>`:""}
 <div class="grid">${S.agents.map(a=>{const c=C[st(a)];return `<button class="card agent" data-act="open" data-id="${a.id}"><span class="between"><span style="font-size:16px">${esc(a.name.toUpperCase())}</span><span class="small" style="color:${c}"><span class="dot" style="background:${c}"></span>${LABEL[st(a)]}</span></span><span style="color:var(--soft)">${esc(a.task)}</span><span class="bar"><span style="width:${a.pct}%;background:${c}"></span></span><span class="small muted">${esc(a.role)}</span></button>`}).join('')}</div>
 <div class="panels"><section class="card"><div class="between"><h2>Waiting on you</h2><button class="link" data-act="go" data-id="approvals">See all</button></div>${P.slice(0,2).map(p=>approvalRow(p)).join('')||'<p class="muted" style="margin:0">Nothing needs you right now.</p>'}</section>
@@ -124,7 +120,7 @@ ${p.rules?`<p class="small muted" style="margin:0">Rules: ${esc(p.rules)}</p>`:'
 function agents(){const a=S.agents.find(x=>x.id===S.selId),c=C[st(a)];return `<div class="row" style="align-items:flex-start;gap:20px"><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:8px"><h1 style="font-size:28px;margin-bottom:8px">Agents</h1>${S.agents.map(x=>`<button class="list-btn ${x.id===S.selId?'on':''}" data-act="open" data-id="${x.id}"><span class="dot" style="background:${C[st(x)]}"></span><span style="flex:1">${esc(x.name)}</span><span class="small muted">${LABEL[st(x)]}</span></button>`).join('')}</div>
 <article class="card" style="flex:999 1 420px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px"><div class="between" style="flex-wrap:wrap;align-items:flex-start"><div><h2 style="font-size:24px">${esc(a.name)}</h2><p class="muted" style="margin:4px 0 0">${esc(a.role)}</p></div><div class="row" style="gap:8px"><button class="ghost" data-act="pause">${S.paused[a.id]?'Resume':'Pause'}</button><button class="ghost" data-act="go" data-id="tasks">Open in Tasks</button></div></div>
 <div class="item"><div class="label">Current task</div><div style="margin-top:4px;font-size:16px">${esc(a.task)}</div><div style="margin-top:4px;font-size:13px;color:${c}">${LABEL[st(a)]}</div></div>
-<div><h3>Plan and progress</h3>${a.steps.length?`<ol class="steps">${a.steps.map(([l,d])=>`<li><i style="border-color:${d===2?'#47A463':d===1?'#4FE37A':'#4A5A4C'};background:${d===2?'#47A463':'transparent'}"></i><span style="color:${d?'var(--text)':'var(--mute)'}">${esc(l)}</span></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Idle. Delegate a task from the command bar to start this agent.</p>'}</div>
+<div><h3>Plan and progress</h3>${a.steps.length?`<ol class="steps">${a.steps.map(([l,d])=>`<li><i style="border-color:${d===2?'#47A463':d===1?'#4FE37A':'#4A5A4C'};background:${d===2?'#47A463':'transparent'}"></i><span style="color:${d?'var(--text)':'var(--mute)'}">${esc(l)}</span></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Idle. Hand it a task from the command bar to start this agent.</p>'}</div>
 <div><h3>Tools it can use</h3><div class="row" style="gap:8px">${a.tools.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div></article></div>`}
 function tasks(){return `<div style="display:flex;flex-direction:column;gap:16px"><h1 style="font-size:28px">Tasks</h1><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${COLS.map((c,i)=>{const it=S.tasks.filter(t=>t.col===c.id);return `<section class="col"><h2 style="font-size:13px;color:var(--soft);text-shadow:none;padding:4px 4px 0">${c.label} · ${it.length}</h2>${it.map(t=>`<div class="task" style="border-top-color:${c.color}"><span>${esc(t.title)}</span><span class="small muted">${esc(t.agent)}</span>${i<3?`<button class="ghost" style="min-height:36px;font-size:13px" data-act="advance" data-id="${t.id}">${c.next}</button>`:''}</div>`).join('')}</section>`}).join('')}</div></div>`}
 function approvals(){return `<div style="display:flex;flex-direction:column;gap:14px;max-width:820px"><h1 style="font-size:28px">Approvals</h1><p class="muted" style="margin:0">Agents pause here before anything that leaves your workspace or can’t be undone.</p>${S.approvals.map(p=>approvalRow(p,true)).join('')}</div>`}
@@ -140,13 +136,19 @@ if(act==='reset'){S=JSON.parse(JSON.stringify(SAMPLE))}
 if(act==='open'){S.screen='agents';S.selId=id}
 if(act==='approve'||act==='deny'){const p=S.approvals.find(x=>x.id===id);p.state=act==='approve'?'approved':'denied';log((act==='approve'?'You approved: ':'You denied: ')+p.action)}
 if(act==='pause'){const a=S.agents.find(x=>x.id===S.selId),was=!!S.paused[a.id];S.paused[a.id]=!was;log((was?'Resumed ':'Paused ')+a.name)}
-if(act==='advance'){const t=S.tasks.find(x=>x.id==id),i=COLS.findIndex(c=>c.id===t.col);t.col=COLS[i+1].id}
+if(act==='advance'){const t=S.tasks.find(x=>x.id==id),i=COLS.findIndex(c=>c.id===t.col);t.col=COLS[i+1].id;if(!t.local){S.moved=S.moved||{};S.moved[t.id]=t.col}}
 render()});
 document.getElementById('cmd').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('draft'),title=inp.value.trim();if(!title)return;inp.value='';const id=++S.n;
-S.tasks.unshift({id,title,agent:'Routing…',col:'queued'});log('New task: '+title);render();
-setTimeout(()=>{const t=S.tasks.find(x=>x.id===id);t.agent='Ops';t.col='running';Object.assign(S.agents.find(a=>a.id==='ops'),{status:'running',pct:10,task:title,steps:[['Plan the task',1],['Do the work',0],['Report back',0]]});log('Ops picked up: '+title);render()},1400)});
-S.tasks.filter(t=>t.agent==='Routing…').forEach(t=>{t.agent='Ops';t.col='running'});
-render();loadProjects();
+S.tasks.unshift({id,title,agent:'Routing…',col:'queued',local:true});log('New task: '+title);render();
+setTimeout(()=>{const t=S.tasks.find(x=>x.id===id),a=route(title);t.agent=a.name;log(a.name+' got: '+title);render()},900)});
+S.tasks.filter(t=>t.agent==='Routing…').forEach(t=>{t.agent=route(t.title).name});
+async function loadAgents(){try{const r=await fetch('agents.json',{cache:'no-store'}),j=await r.json();
+const mine=S.tasks.filter(t=>t.local);S.agents=j.agents;S.roster=j.updated;
+S.tasks=[...mine,...j.tasks.map((t,i)=>({...t,id:'r'+i,col:(S.moved||{})['r'+i]||t.col}))];
+if(!S.agents.find(a=>a.id===S.selId))S.selId=S.agents[0].id;
+S.activity=S.activity.filter(e=>!/^(Builder|Inbox|Research|Ops) /.test(e.text));if(!S.activity.length)log('Agent roster loaded: '+S.agents.length+' agents');render()}catch(e){}}
+const route=title=>{const t=title.toLowerCase();return S.agents.find(a=>(a.keywords||[]).some(k=>t.includes(k)))||S.agents.find(a=>a.id==='os')||S.agents[0]};
+render();loadProjects();loadAgents();
 let deferred;const ib=document.getElementById('install');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display="flex"});
 window.addEventListener('appinstalled',()=>{ib.style.display="none"});

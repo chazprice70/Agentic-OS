@@ -1,5 +1,5 @@
 // Bump VERSION whenever the app files change, so phones pick up the update.
-const VERSION = 'agentic-os-v3';
+const VERSION = 'agentic-os-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -11,7 +11,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   // App pages: network first so updates show up, cache when offline.
-  if (e.request.mode === 'navigate' || url.pathname.endsWith('projects.json')) {
+  if (e.request.mode === 'navigate' || url.pathname.endsWith('.json')) {
     e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request.mode === 'navigate' ? 'index.html' : e.request, copy)); return r; })
       .catch(() => caches.match(e.request.mode === 'navigate' ? 'index.html' : e.request)));
     return;
