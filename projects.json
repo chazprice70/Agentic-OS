@@ -2,7 +2,7 @@
  "projects": [
   {
    "name": "ARK Shorts",
-   "status": "Waiting on gameplay clips",
+   "status": "Voiced previews done, waiting on gameplay clips",
    "updated": "2026-12-16",
    "goal": "ARK: Survival Ascended player-story Shorts (voiceover + story box + big word captions over your own gameplay). Test run: 2 Shorts.",
    "done": [
@@ -10,16 +10,13 @@
     "Narrator voice \"Welsh Storyteller\" saved in ElevenLabs. First voiceovers recorded (dodo 61 s, empty base 54 s, old wording).",
     "Remotion template built: top title box, green punchline words, end loop card, progress bar, auto caption timing snapped to the voiceover's pauses, clips cut every 6 s with slow zoom. Sample render with placeholder background: dodo-sample-placeholder.mp4.",
     "Yutu connected to the \"Chaz Price\" channel. Upload script uploads private only, flags AI voice, #Shorts tags.",
-    "AI image test (OpenArt, 9 credits): looked obviously AI, so not used."
+    "AI image test (OpenArt, 9 credits): looked obviously AI, so not used.",
+    "2026-12-16: both voiceovers re-recorded with the fixed scripts (dodo 77 s, empty base 62 s; in voice/). Voiced previews rendered with placeholder backgrounds: dodo-preview-voice.mp4, emptybase-preview-voice.mp4.",
+    "New story doc from You: \"Ark Reddit Stories – Shorts Scripts\" (5 episodes from 2 Reddit stories) https://claude.ai/artifact/HFRATc7iqdfzXwuiYk76Gp"
    ],
    "next": [
     {
      "text": "Record gameplay clips (dodo on a beach; walking through a base, night/rain). 10-30 s each. Save here.",
-     "owner": "You",
-     "done": false
-    },
-    {
-     "text": "Save the two voiceover MP3s here. OK to re-record with fixed scripts (~2,000 ElevenLabs credits)?",
      "owner": "You",
      "done": false
     },
