@@ -65,6 +65,24 @@ h1{font-size:24px!important}
 }
 .reset{margin-top:6px;min-height:36px;font-size:12px;border:1px solid var(--line2);border-radius:2px;background:none;color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.av{position:relative;display:inline-block;flex:0 0 auto;image-rendering:pixelated}
+.av svg{display:block;overflow:visible}
+.av .f2{display:none}
+.av-running .f1{animation:fa .5s steps(1) infinite}.av-running .f2{display:inline;animation:fb .5s steps(1) infinite}
+.av-running svg{animation:bob .5s steps(2) infinite}
+@keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-6%)}}
+.av-idle,.av-paused{opacity:.55;filter:saturate(.4)}
+.av .bubble{position:absolute;top:-10px;right:-8px;font-style:normal;font-size:14px;line-height:1;background:#E8C65A;color:#161816;padding:2px 5px;border-radius:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+.floor-card{display:flex;flex-direction:column;gap:10px}
+.floor{position:relative;height:110px;border:1px solid #2B3A2D;background:repeating-linear-gradient(90deg,#1B1F1B 0 23px,#202620 23px 24px);overflow:hidden}
+.floor::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26px;background:#141814;border-top:1px solid #2B3A2D}
+.walker{position:absolute;bottom:18px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.walker .tag{font-size:10px;letter-spacing:.08em;color:var(--soft);text-transform:uppercase}
+.w-running{animation:patrol 9s ease-in-out infinite}
+@keyframes patrol{0%{transform:translateX(0)}25%{transform:translateX(26px)}50%{transform:translateX(0) scaleX(1)}75%{transform:translateX(-26px)}100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.av-running svg,.w-running,.av .bubble{animation:none}}
 </style>
 </head>
 <body>
@@ -101,9 +119,31 @@ const log=t=>{S.activity=[{t:now(),text:t},...S.activity].slice(0,7)};
 const st=a=>S.paused[a.id]?'paused':a.status;
 const pending=()=>S.approvals.filter(p=>p.state==='pending');
 const approvalRow=(p,big)=>`<div class="${big?'card':'item'} row"><div style="flex:1 1 220px;min-width:0"><div>${esc(p.action)}</div><div class="muted small">${esc(p.agent)} · ${esc(p.detail)}</div></div>${p.state==='pending'?`<button class="ghost" data-act="deny" data-id="${p.id}">Deny</button><button class="warn" data-act="approve" data-id="${p.id}">Approve</button>`:`<span style="color:${p.state==='approved'?'#47A463':'#7FAE88'}">${p.state==='approved'?'Approved':'Denied'}</span>`}</div>`;
+// Pixel avatars: 16x16 sprites drawn as SVG rects. Two frames; frame 2 is shown while working.
+const PAL={k:'#0B140D',w:'#E6FFE9',a:'#E8C65A',r:'#E36B5F',s:'#9AA79C'};
+const BODY=['','','','....kkkkkkkk....','....kbbbbbbk....','....kbwkbwbk....','....kbbbbbbk....','....kbbkkbbk....','....kkkkkkkk....','...kbbbbbbbbk...','..kbkbbbbbbkbk..','..kbkbbbbbbkbk..','...kkbbbbbbkk...','....kbbkkbbk....','....kbk..kbk....','....kk....kk....'];
+const LEGS2=['...kbk....kbk...','...kk......kk...'];
+// Per agent: body colour, hat/extra rows (row:string, '.' = transparent), and tool pixels for frame 1 / frame 2.
+const AV={
+ scout:{b:'#4FE37A',d:'#2E7D46',hat:{1:'.....dddddd.....',2:'...dddddddddd...'},t1:[[11,5,'a'],[12,5,'a'],[13,5,'a'],[14,5,'k']],t2:[[11,6,'a'],[12,5,'a'],[13,5,'a'],[14,4,'k']]},
+ narrator:{b:'#7FD6B0',d:'#2F6E59',hat:{2:'....dddddddd....',3:'...d........d...',4:'...d........d...',5:'...d........d...'},t1:[[3,6,'a'],[4,7,'a'],[5,7,'a'],[6,7,'s']],t2:[[3,6,'a'],[4,7,'a'],[5,7,'a'],[6,7,'w'],[7,7,'w']]},
+ editor:{b:'#A6E35A',d:'#55761F',hat:{1:'......ddddd.....',2:'....dddddddd....'},t1:[[13,9,'w'],[14,8,'w'],[13,11,'w'],[14,12,'w'],[13,10,'s']],t2:[[13,9,'w'],[14,9,'w'],[13,11,'w'],[14,11,'w'],[13,10,'s']]},
+ uploader:{b:'#5FD3C2',d:'#226B62',hat:{},t1:[[7,-1,'a'],[6,0,'a'],[7,0,'a'],[8,0,'a'],[5,1,'a'],[7,1,'a'],[9,1,'a'],[7,2,'a']],t2:[[7,-2,'a'],[6,-1,'a'],[7,-1,'a'],[8,-1,'a'],[5,0,'a'],[7,0,'a'],[9,0,'a'],[7,1,'a']]},
+ racing:{b:'#C9E35F',d:'#6B7A1E',hat:{2:'....aaaaaaaa....',3:'...aaaaaaaaaa...',4:'...akkkkkkkka...'},t1:[[13,9,'k'],[13,8,'w'],[14,8,'k'],[13,7,'k'],[14,7,'w']],t2:[[13,9,'k'],[14,8,'w'],[15,8,'k'],[14,7,'k'],[15,7,'w']]},
+ os:{b:'#3FBF6A',d:'#1F5E35',hat:{1:'.....aaaaaa.....',2:'...aaaaaaaaaa...'},t1:[[13,8,'w'],[13,9,'w'],[13,10,'w'],[12,7,'w'],[14,7,'w']],t2:[[13,9,'w'],[14,10,'w'],[15,11,'w'],[12,8,'w'],[14,8,'w']]}
+};
+function spriteRects(id,f){const v=AV[id]||AV.os,g=BODY.map(r=>r.padEnd(16,'.').split(''));
+ if(f===2){g[14]=LEGS2[0].split('');g[15]=LEGS2[1].split('')}
+ Object.entries(v.hat).forEach(([r,s])=>s.split('').forEach((c,x)=>{if(c!=='.')g[+r][x]=c}));
+ const col=c=>c==='b'?v.b:c==='d'?v.d:PAL[c];let o='';
+ g.forEach((row,y)=>row.forEach((c,x)=>{if(c!=='.')o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${col(c)}"/>`}));
+ (f===2?v.t2:v.t1).forEach(([x,y,c])=>{o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${col(c)}"/>`});return o}
+const avatar=(a,size,cls='')=>{const s=st(a);return `<span class="av av-${s} ${cls}" style="width:${size}px;height:${size}px"><svg viewBox="0 -2 16 18" width="${size}" height="${size}" shape-rendering="crispEdges"><g class="f1">${spriteRects(a.id,1)}</g><g class="f2">${spriteRects(a.id,2)}</g></svg>${s==='waiting'&&size>=40?'<i class="bubble">!</i>':''}</span>`};
+function floor(){return `<section class="card floor-card"><div class="between"><h2>Work floor</h2><span class="small muted">Working agents move about</span></div><div class="floor">${S.agents.map((a,i)=>`<button class="walker w-${st(a)}" data-act="open" data-id="${a.id}" style="left:${3+i*15}%;animation-delay:-${i*1.7}s">${avatar(a,48)}<span class="tag">${esc(a.name.split(' ')[0])}</span></button>`).join('')}</div></section>`}
 function home(){const P=pending();return `<div style="display:flex;flex-direction:column;gap:24px"><header><h1>Welcome back</h1><p class="muted" style="margin:6px 0 0">${(n=>`Your agents are working on ${n} task${n===1?"":"s"}.`)(S.agents.filter(a=>st(a)==="running").length)} ${P.length} need a decision from you.</p></header>
+${floor()}
 ${PROJ&&PROJ.length?`<section class="card" style="display:flex;flex-direction:column;gap:10px"><div class="between"><h2>Projects</h2><button class="link" data-act="go" data-id="projects">Open</button></div>${PROJ.map(p=>{const n=projNext(p);return `<button class="item" data-act="go" data-id="projects" style="border:0;text-align:left;display:flex;flex-direction:column;gap:4px;width:100%;text-transform:none;letter-spacing:0"><span class="between"><span style="color:var(--glow)">${esc(p.name)}</span><span class="small" style="color:#E8C65A">${esc(p.status)}</span></span>${n?`<span class="small muted">Next: ${esc(n.owner?n.owner+" · ":"")}${esc(n.text)}</span>`:""}</button>`}).join("")}</section>`:""}
-<div class="grid">${S.agents.map(a=>{const c=C[st(a)];return `<button class="card agent" data-act="open" data-id="${a.id}"><span class="between"><span style="font-size:16px">${esc(a.name.toUpperCase())}</span><span class="small" style="color:${c}"><span class="dot" style="background:${c}"></span>${LABEL[st(a)]}</span></span><span style="color:var(--soft)">${esc(a.task)}</span><span class="bar"><span style="width:${a.pct}%;background:${c}"></span></span><span class="small muted">${esc(a.role)}</span></button>`}).join('')}</div>
+<div class="grid">${S.agents.map(a=>{const c=C[st(a)];return `<button class="card agent" data-act="open" data-id="${a.id}"><span class="between"><span style="display:flex;align-items:center;gap:10px;font-size:16px">${avatar(a,36)}${esc(a.name.toUpperCase())}</span><span class="small" style="color:${c}"><span class="dot" style="background:${c}"></span>${LABEL[st(a)]}</span></span><span style="color:var(--soft)">${esc(a.task)}</span><span class="bar"><span style="width:${a.pct}%;background:${c}"></span></span><span class="small muted">${esc(a.role)}</span></button>`}).join('')}</div>
 <div class="panels"><section class="card"><div class="between"><h2>Waiting on you</h2><button class="link" data-act="go" data-id="approvals">See all</button></div>${P.slice(0,2).map(p=>approvalRow(p)).join('')||'<p class="muted" style="margin:0">Nothing needs you right now.</p>'}</section>
 <section class="card"><h2>Activity</h2>${S.activity.map(e=>`<div style="display:flex;gap:10px"><span class="small muted" style="flex:0 0 52px">${e.t}</span><span style="color:var(--soft)">${esc(e.text)}</span></div>`).join('')}</section></div></div>`}
 let PROJ=null,PROJ_ERR='';
@@ -117,8 +157,8 @@ ${p.goal?`<p style="margin:0;color:var(--soft)">${esc(p.goal)}</p>`:''}
 <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--glow);text-transform:uppercase;letter-spacing:.06em">Done · ${p.done.length}</summary><ul class="steps" style="margin-top:6px">${p.done.map(d=>`<li><i style="border-color:#47A463;background:#47A463"></i><span style="color:var(--soft)">${esc(d)}</span></li>`).join('')}</ul></details>
 ${p.rules?`<p class="small muted" style="margin:0">Rules: ${esc(p.rules)}</p>`:''}</article>`}).join('')}
 <p class="small muted" style="margin:0">Synced from your Obsidian vault project notes.</p></div>`}
-function agents(){const a=S.agents.find(x=>x.id===S.selId),c=C[st(a)];return `<div class="row" style="align-items:flex-start;gap:20px"><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:8px"><h1 style="font-size:28px;margin-bottom:8px">Agents</h1>${S.agents.map(x=>`<button class="list-btn ${x.id===S.selId?'on':''}" data-act="open" data-id="${x.id}"><span class="dot" style="background:${C[st(x)]}"></span><span style="flex:1">${esc(x.name)}</span><span class="small muted">${LABEL[st(x)]}</span></button>`).join('')}</div>
-<article class="card" style="flex:999 1 420px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px"><div class="between" style="flex-wrap:wrap;align-items:flex-start"><div><h2 style="font-size:24px">${esc(a.name)}</h2><p class="muted" style="margin:4px 0 0">${esc(a.role)}</p></div><div class="row" style="gap:8px"><button class="ghost" data-act="pause">${S.paused[a.id]?'Resume':'Pause'}</button><button class="ghost" data-act="go" data-id="tasks">Open in Tasks</button></div></div>
+function agents(){const a=S.agents.find(x=>x.id===S.selId),c=C[st(a)];return `<div class="row" style="align-items:flex-start;gap:20px"><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:8px"><h1 style="font-size:28px;margin-bottom:8px">Agents</h1>${S.agents.map(x=>`<button class="list-btn ${x.id===S.selId?'on':''}" data-act="open" data-id="${x.id}">${avatar(x,28)}<span style="flex:1">${esc(x.name)}</span><span class="small muted">${LABEL[st(x)]}</span></button>`).join('')}</div>
+<article class="card" style="flex:999 1 420px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px"><div class="between" style="flex-wrap:wrap;align-items:flex-start"><div style="display:flex;gap:16px;align-items:center">${avatar(a,72)}<div><h2 style="font-size:24px">${esc(a.name)}</h2><p class="muted" style="margin:4px 0 0">${esc(a.role)}</p></div></div><div class="row" style="gap:8px"><button class="ghost" data-act="pause">${S.paused[a.id]?'Resume':'Pause'}</button><button class="ghost" data-act="go" data-id="tasks">Open in Tasks</button></div></div>
 <div class="item"><div class="label">Current task</div><div style="margin-top:4px;font-size:16px">${esc(a.task)}</div><div style="margin-top:4px;font-size:13px;color:${c}">${LABEL[st(a)]}</div></div>
 <div><h3>Plan and progress</h3>${a.steps.length?`<ol class="steps">${a.steps.map(([l,d])=>`<li><i style="border-color:${d===2?'#47A463':d===1?'#4FE37A':'#4A5A4C'};background:${d===2?'#47A463':'transparent'}"></i><span style="color:${d?'var(--text)':'var(--mute)'}">${esc(l)}</span></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">Idle. Hand it a task from the command bar to start this agent.</p>'}</div>
 <div><h3>Tools it can use</h3><div class="row" style="gap:8px">${a.tools.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div></article></div>`}
