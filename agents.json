@@ -86,7 +86,8 @@
    "tools": [
     "Remotion",
     "ffmpeg",
-    "Obsidian vault"
+    "Obsidian vault",
+    "Humanizer"
    ],
    "keywords": [
     "clip",
