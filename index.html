@@ -95,7 +95,7 @@ h1{font-size:24px!important}
 <main>
 <div id="install" style="display:none;flex-wrap:wrap;align-items:center;gap:12px;padding:12px;border:1px solid #4FE37A;border-radius:2px;background:#1F221F"><span style="flex:1 1 200px">Install Agentic OS on this device for full-screen, offline use.</span><button class="primary" id="installBtn" type="button">Install app</button></div>
 <form class="cmd" id="cmd"><label for="draft" class="sr">Delegate a task</label>
-<input id="draft" autocomplete="off" placeholder="> Ask or delegate anything">
+<input id="draft" autocomplete="off" placeholder="> Delegate a task to an agent">
 <button class="primary" type="submit">Delegate</button></form>
 <div id="view"></div>
 </main>
@@ -178,9 +178,15 @@ if(act==='approve'||act==='deny'){const p=S.approvals.find(x=>x.id===id);p.state
 if(act==='pause'){const a=S.agents.find(x=>x.id===S.selId),was=!!S.paused[a.id];S.paused[a.id]=!was;log((was?'Resumed ':'Paused ')+a.name)}
 if(act==='advance'){const t=S.tasks.find(x=>x.id==id),i=COLS.findIndex(c=>c.id===t.col);t.col=COLS[i+1].id;if(!t.local){S.moved=S.moved||{};S.moved[t.id]=t.col}}
 render()});
-document.getElementById('cmd').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('draft'),title=inp.value.trim();if(!title)return;inp.value='';const id=++S.n;
-S.tasks.unshift({id,title,agent:'Routing…',col:'queued',local:true});log('New task: '+title);render();
-setTimeout(()=>{const t=S.tasks.find(x=>x.id===id),a=route(title);t.agent=a.name;log(a.name+' got: '+title);render()},900)});
+const REPO='https://github.com/chazprice70/agentic-os';
+const FILE={scout:'story-scout',narrator:'narrator',editor:'clip-editor',uploader:'uploader',racing:'racing-builder',os:'os-builder'};
+// Delegate hands the task to its agent by opening a prefilled GitHub issue (the owner taps Submit while signed in).
+// A scheduled Claude check picks up open issues labelled "delegated" and starts the agent. No keys live in this page.
+const issueUrl=(title,a)=>REPO+'/issues/new?'+new URLSearchParams({title:'['+a.name+'] '+title,labels:'delegated,agent:'+a.id,
+body:'Agent: '+a.name+' ('+a.id+')\n\nTask: '+title+'\n\nSent from Agentic OS. Claude picks this up on its next check, follows .claude/agents/'+(FILE[a.id]||'os-builder')+'.md, and comments here when it needs you.'});
+document.getElementById('cmd').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('draft'),title=inp.value.trim();if(!title)return;inp.value='';const id=++S.n,a=route(title);
+S.tasks.unshift({id,title,agent:a.name,col:'queued',local:true});log(a.name+' got: '+title);render();
+window.open(issueUrl(title,a),'_blank','noopener')});
 S.tasks.filter(t=>t.agent==='Routing…').forEach(t=>{t.agent=route(t.title).name});
 async function loadAgents(){try{const r=await fetch('agents.json',{cache:'no-store'}),j=await r.json();
 const mine=S.tasks.filter(t=>t.local);S.agents=j.agents;S.roster=j.updated;
