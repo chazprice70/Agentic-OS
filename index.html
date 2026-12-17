@@ -187,14 +187,31 @@ const issueUrl=(title,a)=>REPO+'/issues/new?'+new URLSearchParams({title:'['+a.n
 body:'Agent: '+a.name+' ('+a.id+')\n\nTask: '+title+'\n\nSent from Agentic OS. Claude picks this up on its next check, follows .claude/agents/'+(FILE[a.id]||'os-builder')+'.md, and comments here when it needs you.'});
 document.getElementById('cmd').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('draft'),title=inp.value.trim();if(!title)return;inp.value='';const id=++S.n,a=route(title);
 S.tasks.unshift({id,title,agent:a.name,col:'queued',local:true});log(a.name+' got: '+title);render();
-const box=document.getElementById('sent'),u=issueUrl(title,a);
-box.innerHTML=`<p style="margin:0 0 10px">Ready for <b>${esc(a.name)}</b>. Last step: send it to GitHub, then tap <b>Submit new issue</b> there. Claude starts it within the hour.</p>
+sendTask(title,a)});
+// Optional key, kept only on this device (localStorage), never in the page or the repo.
+// It is a fine-grained GitHub token limited to Issues: write on this one repository.
+const TK='agentic-os-gh-key',getKey=()=>{try{return localStorage.getItem(TK)||''}catch(e){return ''}};
+const BTN='style="min-height:44px"';
+function showBox(html){const box=document.getElementById('sent');box.innerHTML=html+`<div style="margin-top:10px"><button class="ghost" type="button" id="sentX" ${BTN}>Close</button></div>`;box.style.display='block';document.getElementById('sentX').onclick=()=>{box.style.display='none'}}
+async function sendTask(title,a){const key=getKey();
+if(key){showBox(`<p style="margin:0">Sending to <b>${esc(a.name)}</b>…</p>`);
+try{const r=await fetch('https://api.github.com/repos/chazprice70/agentic-os/issues',{method:'POST',headers:{'Authorization':'Bearer '+key,'Accept':'application/vnd.github+json'},
+body:JSON.stringify({title:'['+a.name+'] '+title,labels:['delegated','agent:'+a.id],body:'Agent: '+a.name+' ('+a.id+')\n\nTask: '+title+'\n\nSent from Agentic OS. Claude picks this up on its next check, follows .claude/agents/'+(FILE[a.id]||'os-builder')+'.md, and comments here when it needs you.'})});
+if(r.ok){const j=await r.json();log('Sent to '+a.name+' (#'+j.number+')');render();showBox(`<p style="margin:0">Sent to <b>${esc(a.name)}</b> as task #${j.number}. Claude starts it within the hour.</p>`);return}
+if(r.status===401||r.status===403)return linkBox(title,a,'Your saved key was refused (it may have expired). Use the link below, or connect a new key.');
+throw new Error(r.status)}catch(e){return linkBox(title,a,'Couldn\u2019t reach GitHub. Use the link below instead.')}}
+linkBox(title,a,'')}
+function linkBox(title,a,why){const u=issueUrl(title,a);
+showBox(`${why?`<p style="margin:0 0 10px;color:#E8C65A">${why}</p>`:''}<p style="margin:0 0 10px">Ready for <b>${esc(a.name)}</b>. Tap Send, then <b>Submit new issue</b> on GitHub.</p>
 <div class="row" style="gap:10px;flex-wrap:wrap"><a class="primary" href="${u}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none">Send to ${esc(a.name)}</a>
-<button class="ghost" type="button" id="copyLink" style="min-height:44px">Copy link</button><button class="ghost" type="button" id="sentX" style="min-height:44px">Close</button></div>
-<p class="small muted" style="margin:10px 0 0">If GitHub asks you to sign in, sign in once in that browser. Or paste the copied link into a browser where you are signed in.</p>`;
-box.style.display='block';
+<button class="ghost" type="button" id="copyLink" ${BTN}>Copy link</button></div>
+<details style="margin-top:12px"><summary class="small">Skip GitHub next time: connect a key (once per device)</summary>
+<ol class="small muted" style="margin:8px 0;padding-left:18px"><li>On GitHub, open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#4FE37A">new fine-grained token</a>.</li><li>Repository access: only <b>agentic-os</b>. Permissions: <b>Issues</b> read and write. Nothing else.</li><li>Generate, copy, and paste it here. It stays on this device only.</li></ol>
+<div class="row" style="gap:10px;flex-wrap:wrap"><input id="keyIn" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1 1 200px;min-height:44px;padding:0 12px;border:1px solid #3A4A3A;background:var(--bg);color:var(--text);font:inherit">
+<button class="primary" type="button" id="keySave">Save key</button></div></details>`);
 document.getElementById('copyLink').onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent='Copied'}catch(_){prompt('Copy this link',u)}};
-document.getElementById('sentX').onclick=()=>{box.style.display='none'}});
+document.getElementById('keySave').onclick=()=>{const v=document.getElementById('keyIn').value.trim();if(!/^github_pat_/.test(v)){document.getElementById('keyIn').value='';document.getElementById('keyIn').placeholder='That doesn\u2019t look like a fine-grained key';return}
+try{localStorage.setItem(TK,v)}catch(e){}showBox(`<p style="margin:0">Key saved on this device. Next time Delegate sends straight to the agent.</p>`)}}
 S.tasks.filter(t=>t.agent==='Routing…').forEach(t=>{t.agent=route(t.title).name});
 async function loadAgents(){try{const r=await fetch('agents.json',{cache:'no-store'}),j=await r.json();
 const mine=S.tasks.filter(t=>t.local);S.agents=j.agents;S.roster=j.updated;
