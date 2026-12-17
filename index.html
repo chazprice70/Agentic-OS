@@ -97,6 +97,7 @@ h1{font-size:24px!important}
 <form class="cmd" id="cmd"><label for="draft" class="sr">Delegate a task</label>
 <input id="draft" autocomplete="off" placeholder="> Delegate a task to an agent">
 <button class="primary" type="submit">Delegate</button></form>
+<div id="sent" class="card" style="display:none;margin-top:10px;padding:14px;border:1px solid #4FE37A"></div>
 <div id="view"></div>
 </main>
 </div>
@@ -186,7 +187,14 @@ const issueUrl=(title,a)=>REPO+'/issues/new?'+new URLSearchParams({title:'['+a.n
 body:'Agent: '+a.name+' ('+a.id+')\n\nTask: '+title+'\n\nSent from Agentic OS. Claude picks this up on its next check, follows .claude/agents/'+(FILE[a.id]||'os-builder')+'.md, and comments here when it needs you.'});
 document.getElementById('cmd').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('draft'),title=inp.value.trim();if(!title)return;inp.value='';const id=++S.n,a=route(title);
 S.tasks.unshift({id,title,agent:a.name,col:'queued',local:true});log(a.name+' got: '+title);render();
-window.open(issueUrl(title,a),'_blank','noopener')});
+const box=document.getElementById('sent'),u=issueUrl(title,a);
+box.innerHTML=`<p style="margin:0 0 10px">Ready for <b>${esc(a.name)}</b>. Last step: send it to GitHub, then tap <b>Submit new issue</b> there. Claude starts it within the hour.</p>
+<div class="row" style="gap:10px;flex-wrap:wrap"><a class="primary" href="${u}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none">Send to ${esc(a.name)}</a>
+<button class="ghost" type="button" id="copyLink" style="min-height:44px">Copy link</button><button class="ghost" type="button" id="sentX" style="min-height:44px">Close</button></div>
+<p class="small muted" style="margin:10px 0 0">If GitHub asks you to sign in, sign in once in that browser. Or paste the copied link into a browser where you are signed in.</p>`;
+box.style.display='block';
+document.getElementById('copyLink').onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent='Copied'}catch(_){prompt('Copy this link',u)}};
+document.getElementById('sentX').onclick=()=>{box.style.display='none'}});
 S.tasks.filter(t=>t.agent==='Routing…').forEach(t=>{t.agent=route(t.title).name});
 async function loadAgents(){try{const r=await fetch('agents.json',{cache:'no-store'}),j=await r.json();
 const mine=S.tasks.filter(t=>t.local);S.agents=j.agents;S.roster=j.updated;
@@ -199,7 +207,7 @@ let deferred;const ib=document.getElementById('install');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display="flex"});
 window.addEventListener('appinstalled',()=>{ib.style.display="none"});
 document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;ib.style.display='none'});
-const APP_VERSION='v6';
+const APP_VERSION='v8';
 (function(){const v=document.createElement('div');v.id='ver';v.style.cssText='margin:28px 0 90px;font-size:11px;color:#5E7A63;text-align:center';v.textContent='Agentic OS '+APP_VERSION+' \u00b7 add ?reset to the address if this looks out of date';document.querySelector('main').appendChild(v);})();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
   // ?reset clears old caches and service workers, then loads the live app fresh.
