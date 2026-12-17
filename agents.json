@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "agents": [
   {
    "id": "scout",
    "name": "Story Scout",
    "role": "Finds ARK player stories and writes Short scripts",
    "status": "waiting",
-   "pct": 85,
-   "task": "Fold Codex review into the Rex egg script",
+   "pct": 60,
+   "task": "Your call: drop Doom on you, or cut it to a short dodo-only version",
    "tools": [
     "Web search",
     "Claude Docs",
@@ -22,19 +22,23 @@
    ],
    "steps": [
     [
-     "Rewrite Dodo and Rex egg with hook openings",
+     "Rex egg script with Codex fixes",
      2
     ],
     [
-     "Codex review of Rex egg",
+     "8 Steam story shortlist",
      2
     ],
     [
-     "Credit u/Hefty-rip-5397",
+     "7 channel niche ideas ranked",
      2
     ],
     [
-     "Apply review fixes",
+     "Doom on you draft (you called it weak)",
+     2
+    ],
+    [
+     "You pick the next story or niche",
      1
     ]
    ]
@@ -43,9 +47,9 @@
    "id": "narrator",
    "name": "Narrator",
    "role": "Records voiceovers with the saved narrator voice",
-   "status": "waiting",
-   "pct": 60,
-   "task": "Pick a Welsh accent sample, then re-record both",
+   "status": "idle",
+   "pct": 100,
+   "task": "Rex egg voiced. Next script waits for a story pick",
    "tools": [
     "ElevenLabs",
     "Built-in browser"
@@ -59,19 +63,15 @@
    ],
    "steps": [
     [
-     "Record Dodo and Rex egg in Welsh Storyteller",
+     "South Wales accent picked (house voice)",
      2
     ],
     [
-     "Three accent test samples",
+     "Rex egg voiceover and Forgotten Tales intro",
      2
     ],
     [
-     "You pick a sample",
-     1
-    ],
-    [
-     "Final recordings",
+     "Voice the next approved script",
      0
     ]
    ]
@@ -81,8 +81,8 @@
    "name": "Clip Editor",
    "role": "Turns your gameplay clips into 9:16 Shorts",
    "status": "running",
-   "pct": 55,
-   "task": "Rex egg Short: recut around one baby rex and the deaths",
+   "pct": 75,
+   "task": "Polish the Rex egg Short and ready a second one",
    "tools": [
     "Remotion",
     "ffmpeg",
@@ -102,15 +102,19 @@
      2
     ],
     [
-     "Rex egg v2 built from your footage",
+     "Rex egg v2 with intro and word-synced captions",
      2
     ],
     [
-     "Recut with new clips",
+     "Humanizer check of on-screen text",
+     2
+    ],
+    [
+     "Rex egg polish (v3)",
      1
     ],
     [
-     "Dodo Short",
+     "Second Short",
      0
     ]
    ]
@@ -121,7 +125,7 @@
    "role": "Uploads approved Shorts to YouTube as private",
    "status": "idle",
    "pct": 0,
-   "task": "Next: upload both test Shorts once you OK them",
+   "task": "Upload the Rex egg Short as private once you OK it",
    "tools": [
     "Yutu",
     "YouTube"
@@ -132,7 +136,20 @@
     "publish",
     "post"
    ],
-   "steps": []
+   "steps": [
+    [
+     "Upload script ready (private only)",
+     2
+    ],
+    [
+     "Your OK on Rex egg",
+     0
+    ],
+    [
+     "Private upload",
+     0
+    ]
+   ]
   },
   {
    "id": "racing",
@@ -177,8 +194,8 @@
    "name": "OS Builder",
    "role": "Keeps this Agentic OS app up to date",
    "status": "running",
-   "pct": 80,
-   "task": "Give every agent a pixel avatar",
+   "pct": 70,
+   "task": "Cyan restyle, top tab bar and fresh agent statuses",
    "tools": [
     "GitHub",
     "Obsidian vault",
@@ -194,15 +211,19 @@
    ],
    "steps": [
     [
-     "Agent roster in the app",
+     "Agent roster and pixel avatars",
      2
     ],
     [
-     "Pixel avatars",
+     "Delegate sends tasks from the app",
      2
     ],
     [
-     "Work floor on Home",
+     "Cyan colour scheme",
+     2
+    ],
+    [
+     "Tabs moved to a top bar",
      2
     ],
     [
@@ -214,32 +235,32 @@
  ],
  "tasks": [
   {
-   "title": "Record: raptors, egg hand-over, baby rex, rex ride and death screen",
-   "agent": "You",
-   "col": "queued"
-  },
-  {
-   "title": "Pick a Welsh accent sample",
+   "title": "Decide: drop Doom on you or cut to dodo-only",
    "agent": "You",
    "col": "review"
   },
   {
-   "title": "Recut Rex egg Short",
+   "title": "Pick a channel niche or next story",
+   "agent": "You",
+   "col": "review"
+  },
+  {
+   "title": "Polish Rex egg Short (v3)",
    "agent": "Clip Editor",
    "col": "running"
   },
   {
-   "title": "Build Dodo Short",
+   "title": "Ready a second Short",
    "agent": "Clip Editor",
    "col": "queued"
   },
   {
-   "title": "Apply Codex fixes to Rex egg script",
-   "agent": "Story Scout",
-   "col": "running"
+   "title": "Voice the next approved script",
+   "agent": "Narrator",
+   "col": "queued"
   },
   {
-   "title": "Upload both Shorts as private",
+   "title": "Upload Rex egg as private",
    "agent": "Uploader",
    "col": "queued"
   },
@@ -249,17 +270,22 @@
    "col": "review"
   },
   {
-   "title": "Pixel avatars for every agent",
+   "title": "Cyan restyle and top tab bar",
    "agent": "OS Builder",
    "col": "running"
   },
   {
-   "title": "Record Dodo and Rex egg in Welsh Storyteller",
+   "title": "Rex egg v2 with series intro",
+   "agent": "Clip Editor",
+   "col": "done"
+  },
+  {
+   "title": "Rex egg voiceover in house voice",
    "agent": "Narrator",
    "col": "done"
   },
   {
-   "title": "Separate agent for each task",
+   "title": "Delegate sends tasks from the app",
    "agent": "OS Builder",
    "col": "done"
   }
