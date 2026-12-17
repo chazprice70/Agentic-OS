@@ -28,7 +28,7 @@ Other niches to test later are tracked in issue #9.
 - **From week 3:** 3 a week if the pipeline keeps up (script, voice, clips, render, OK, upload).
 - Keep a buffer of 2 finished Shorts so a missed recording day does not break the schedule.
 
-What limits cadence today: gameplay clips (the owner records them) and ElevenLabs credits (about 2,000 left on the free plan, roughly 2-3 Shorts). Moving to a paid ElevenLabs plan would also add a commercial licence, which matters before monetising.
+What limits cadence today: gameplay clips (the owner records them) and voice credits on the free ElevenLabs plan (enough for only a few more Shorts). Moving to a paid ElevenLabs plan would also add a commercial licence, which matters before monetising.
 
 ## 4. Each Short, step by step (who does what)
 
