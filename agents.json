@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "agents": [
   {
    "id": "scout",
@@ -40,6 +40,44 @@
     [
      "You pick the next story or niche",
      1
+    ]
+   ]
+  },
+  {
+   "id": "strategist",
+   "name": "Content Strategist",
+   "role": "Researches trends and plans what the channel should post",
+   "status": "idle",
+   "pct": 0,
+   "task": "Next: research ARK and Shorts trends and rank what to post",
+   "tools": [
+    "Web search",
+    "Channel stats",
+    "Plans folder"
+   ],
+   "keywords": [
+    "strategy",
+    "strategist",
+    "trend",
+    "trends",
+    "content plan",
+    "what to post",
+    "what should we post",
+    "posting",
+    "research"
+   ],
+   "steps": [
+    [
+     "Research ARK and Shorts trends",
+     1
+    ],
+    [
+     "Ranked content plan with hooks",
+     0
+    ],
+    [
+     "You pick the ideas",
+     0
     ]
    ]
   },
