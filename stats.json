@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:42Z",
+ "updated": "2026-12-18T17:59Z",
  "channel": {
   "id": "UCDucC7nrkDSWz01CxeYBTpw",
   "title": "The Survivor's Tavern",
@@ -8,7 +8,7 @@
   "views": 0,
   "videos": 1
  },
- "analytics": false,
+ "analytics": true,
  "videos": [
   {
    "id": "WMcNKflYgT4",
