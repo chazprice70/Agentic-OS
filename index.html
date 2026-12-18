@@ -152,6 +152,9 @@ ${PROJ&&PROJ.length?`<section class="card" style="display:flex;flex-direction:co
 // Analytics: stats.json is refreshed every 10 minutes by a GitHub Action (no keys in this page).
 let STATS=null,STATS_ERR='';
 async function loadStats(){try{const r=await fetch('stats.json',{cache:'no-store'});if(!r.ok)throw 0;STATS=await r.json();STATS_ERR=''}catch(e){STATS_ERR='No stats yet. They appear after the first scheduled refresh.'}render()}
+// Last successful check, from the public GitHub API (no key). stats.json only changes when the numbers do.
+let CHECKED='';async function loadChecked(){try{const r=await fetch('https://api.github.com/repos/chazprice70/agentic-os/actions/workflows/youtube-stats.yml/runs?per_page=1&status=success',{cache:'no-store'});const j=await r.json();CHECKED=(j.workflow_runs&&j.workflow_runs[0]&&j.workflow_runs[0].updated_at)||'';render()}catch(e){}}
+setInterval(()=>{if(S.screen==='stats'||S.screen==='home'){loadStats();loadChecked()}},5*60*1000);
 const num=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n);
 const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
 const ago=iso=>{const m=Math.max(0,Math.round((Date.now()-Date.parse(iso))/6e4));return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
@@ -167,7 +170,7 @@ return `<article class="card" style="display:flex;flex-direction:column;gap:10px
 return `<div style="display:flex;flex-direction:column;gap:16px;max-width:900px"><div class="between" style="flex-wrap:wrap"><h1 style="font-size:28px">Analytics</h1><button class="ghost" data-act="refreshStats">Refresh</button></div>
 <section class="card" style="display:flex;flex-direction:column;gap:10px"><div class="between" style="flex-wrap:wrap"><h2>${esc(c.title)}</h2><span class="small muted">${esc(c.handle)}</span></div><div class="row" style="gap:10px">${tile('Subscribers',num(c.subscribers),A?'+'+num(subs)+' from Shorts':'')}${tile('Total views',num(c.views))}${tile('Shorts',num(c.videos))}${A?tile('Watch time',num(Math.round(mins/60*10)/10)+' h'):''}</div></section>
 ${V.map(row).join('')||'<p class="muted">No Shorts posted yet.</p>'}
-<p class="small muted" style="margin:0">Updated ${STATS.updated?ago(STATS.updated.replace('Z',':00Z')):'?'} · refreshes every 10 minutes.${A?'':' Watch time and subscribers per Short appear once YouTube Analytics access is added to the sign-in.'}</p></div>`}
+<p class="small muted" style="margin:0">${CHECKED?'Checked YouTube '+ago(CHECKED)+' · numbers last changed '+(STATS.updated?ago(STATS.updated.replace('Z',':00Z')):'?'):'Numbers last changed '+(STATS.updated?ago(STATS.updated.replace('Z',':00Z')):'?')} · checks about every 10 minutes (YouTube's own counts can lag).${A?'':' Watch time and subscribers per Short appear once YouTube Analytics access is added to the sign-in.'}</p></div>`}
 let PROJ=null,PROJ_ERR='';
 async function loadProjects(){try{const r=await fetch('projects.json',{cache:'no-store'});PROJ=(await r.json()).projects||[];PROJ_ERR=''}catch(e){PROJ_ERR='Offline: showing nothing until the app can reach the internet.'}render()}
 const projNext=p=>p.next.find(n=>!n.done);
@@ -194,7 +197,7 @@ document.getElementById('view').innerHTML=({home,projects,stats,agents,tasks,app
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const {act,id}=b.dataset;
 if(act==='go')S.screen=id;
 if(act==='refresh'){PROJ=null;loadProjects();return}
-if(act==='refreshStats'){STATS=null;loadStats();return}
+if(act==='refreshStats'){STATS=null;loadStats();loadChecked();return}
 if(act==='reset'){S=JSON.parse(JSON.stringify(SAMPLE))}
 if(act==='open'){S.screen='agents';S.selId=id}
 if(act==='approve'||act==='deny'){const p=S.approvals.find(x=>x.id===id);p.state=act==='approve'?'approved':'denied';log((act==='approve'?'You approved: ':'You denied: ')+p.action)}
@@ -241,7 +244,7 @@ S.tasks=[...mine,...j.tasks.map((t,i)=>({...t,id:'r'+i,col:(S.moved||{})['r'+i]|
 if(!S.agents.find(a=>a.id===S.selId))S.selId=S.agents[0].id;
 S.activity=S.activity.filter(e=>!/^(Builder|Inbox|Research|Ops) /.test(e.text));if(!S.activity.length)log('Agent roster loaded: '+S.agents.length+' agents');render()}catch(e){}}
 const route=title=>{const t=title.toLowerCase();return S.agents.find(a=>(a.keywords||[]).some(k=>t.includes(k)))||S.agents.find(a=>a.id==='os')||S.agents[0]};
-render();loadProjects();loadAgents();loadStats();
+render();loadProjects();loadAgents();loadStats();loadChecked();
 let deferred;const ib=document.getElementById('install');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display="flex"});
 window.addEventListener('appinstalled',()=>{ib.style.display="none"});
