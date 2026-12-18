@@ -249,7 +249,7 @@ let deferred;const ib=document.getElementById('install');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display="flex"});
 window.addEventListener('appinstalled',()=>{ib.style.display="none"});
 document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;ib.style.display='none'});
-const APP_VERSION='v12';
+const APP_VERSION='v13';
 (function(){const v=document.createElement('div');v.id='ver';v.style.cssText='margin:28px 0 90px;font-size:11px;color:#5A7C87;text-align:center';v.innerHTML='Agentic OS '+APP_VERSION+' \u00b7 add ?reset to the address if this looks out of date <button class="reset" data-act="reset">Reset local data</button>';document.querySelector('main').appendChild(v);})();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
   // ?reset clears old caches and service workers, then loads the live app fresh.
